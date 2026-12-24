@@ -1,0 +1,23 @@
+# Maven / Java
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+.classpath
+.project
+.settings/
+
+# Node / TypeScript
+node_modules/
+dist/
+out/
+*.vsix
+package-lock.json
+
+# IDE
+.idea/
+*.iml
+*.swp
+
+# OS
+.DS_Store

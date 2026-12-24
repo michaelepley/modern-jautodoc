@@ -1,0 +1,13 @@
+# https://gitleaks.io/
+# Template for new repos: copy this file into the repo root, then commit.
+#
+# NOTE: gitleaks is a Go binary -- it does NOT expand "~" in --config.
+# This template uses an absolute path to the shared config on this machine.
+# For team-shared repos, prefer a committed repo-local gitleaks.toml with a
+# relative --config (see q-day-video for a working example).
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.18.4
+    hooks:
+      - id: gitleaks
+        args: ["--verbose", "--config=/home/mepley/.git-templates/gitleaks.toml"]
