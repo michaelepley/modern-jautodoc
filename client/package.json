@@ -1,0 +1,46 @@
+{
+  "name": "modern-jautodoc",
+  "displayName": "Modern JAutodoc",
+  "description": "Meaning-aware Javadoc generation for Java in VS Code and Eclipse Theia, powered by jdt.ls",
+  "version": "0.1.0",
+  "publisher": "michaelepley",
+  "license": "EPL-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/michaelepley/modern-jautodoc"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "//": "Pinned baselines (ADR-0001): redhat.java 1.59.x, jdt.ls 1.64.x (pinned in server/jdtls-plugin/pom.xml), Java 21 bytecode. The jar under ./bundles/ is produced by 'npm run copy:bundle' from the server build.",
+  "extensionDependencies": [
+    "redhat.java"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "modern-jautodoc.ping",
+        "title": "Ping",
+        "category": "Modern JAutodoc"
+      }
+    ],
+    "javaExtensions": [
+      "./bundles/modern-jautodoc-jdtls-plugin.jar"
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/copy-bundle.mjs && tsc -p .",
+    "copy:bundle": "node scripts/copy-bundle.mjs",
+    "test": "npm run build && node --test out/test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "@types/vscode": "1.90.0",
+    "typescript": "^5.9.3"
+  }
+}

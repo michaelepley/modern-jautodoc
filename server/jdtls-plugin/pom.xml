@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>dev.jautodoc</groupId>
+    <artifactId>modern-jautodoc-server</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>dev.jautodoc.jdtls</artifactId>
+  <packaging>eclipse-plugin</packaging>
+  <name>Modern JAutodoc :: jdt.ls Plugin</name>
+  <description>jdt.ls extension bundle exposing Modern JAutodoc commands via the delegateCommandHandler extension point. The artifactId must equal the bundle symbolic name (Tycho validate-id).</description>
+
+  <!--
+    p2 target platform (Tycho 5 reads these directly).
+    - jdt.ls 1.64.0 milestone: the pinned jdt.ls baseline (ADR-0001).
+    - Eclipse platform release: supplies org.eclipse.core.runtime and the
+      other platform bundles jdt.ls core requires.
+  -->
+  <repositories>
+    <repository>
+      <id>jdtls-milestone-1.64.0</id>
+      <layout>p2</layout>
+      <url>https://download.eclipse.org/jdtls/milestones/1.64.0/repository/</url>
+    </repository>
+    <repository>
+      <id>eclipse-platform-2025-12</id>
+      <layout>p2</layout>
+      <url>https://download.eclipse.org/releases/2025-12/</url>
+    </repository>
+  </repositories>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.eclipse.tycho</groupId>
+        <artifactId>tycho-maven-plugin</artifactId>
+        <version>${tycho.version}</version>
+        <extensions>true</extensions>
+      </plugin>
+    </plugins>
+  </build>
+</project>

@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Bundle-ManifestVersion: 2
+Bundle-Name: Modern JAutodoc jdt.ls Plugin
+Bundle-SymbolicName: dev.jautodoc.jdtls;singleton:=true
+Bundle-Version: 0.1.0.qualifier
+Bundle-Vendor: michaelepley
+Require-Bundle: org.eclipse.core.runtime,
+ org.eclipse.jdt.ls.core
+Bundle-ActivationPolicy: lazy
+Bundle-RequiredExecutionEnvironment: JavaSE-21
